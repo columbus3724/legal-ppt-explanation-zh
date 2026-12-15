@@ -21,10 +21,11 @@ PDF 仅在用户明确要求且本机环境支持时生成；Word 不作默认�
 
 ## 使用流程
 
-1. 任务开始时先读 `docs/preferences/NOTES.md`，再读 `skill/legal-ppt-explanation-zh/SKILL.md`（含 R1–R19 硬规则）与对应 `references/`。
+1. 任务开始时先读 `docs/preferences/NOTES.md`，再读 `skill/legal-ppt-explanation-zh/SKILL.md`（含 R1–R22 硬规则）与对应 `references/`。
 2. 把课件放进本地 `assets/课件/`（只读），建 run 目录并复制到 `00_input/`。
 3. 依次执行：结构探查 → 文字层抽取 → 页图渲染 → 页码映射 → 分块撰写 → 渲染交付 → 验收。
 4. 引用任何法条前必须检索核实并留痕到 `05_sources/`，禁止凭记忆写条文原文。
+5. 渲染后运行 `verify_delivery.py` 做双向核验与实物统计，交付说明和验收记录中的数量一律引用统计结果（R21）；正文分段与分类层次按 R22 执行。
 
 ## 环境与可选依赖
 
@@ -49,7 +50,8 @@ PDF 仅在用户明确要求且本机环境支持时生成；Word 不作默认�
 | `render_pages.py` | 页图渲染（PPTX 经 PowerPoint `Slide.Export` 出 PNG；PDF 由 PyMuPDF 渲染） | `python scripts/render_pages.py <课件.pptx> --out <run>/01_parsed --pages 1-10` |
 | `new_mapping.py` | 由 probe 生成页码映射表骨架（含空白页／隐藏页／同构页登记） | `python scripts/new_mapping.py <run>/01_parsed/probe.json` |
 | `new_source_log.py` | 检索留痕骨架 → `05_sources/` | `python scripts/new_source_log.py <run> --name <规范简称> --article 第1条` |
-| `convert_md.py` | md → 自包含 HTML（左侧常驻目录、网址自动成链接、`==术语==` 标记）；`--format tex --pdf` 走 XeLaTeX 出带书签的 PDF（自动编译两次） | `python scripts/convert_md.py <讲义.md> --out <讲义.html>` |
+| `convert_md.py` | md → 自包含 HTML（暖纸色衬线风格、左侧常驻目录、网址自动成链接、`==术语==` 标记、h4 分类标题与嵌套列表）；`--format tex --pdf` 走 XeLaTeX 出带书签的 PDF（自动编译两次） | `python scripts/convert_md.py <讲义.md> --out <讲义.html>` |
+| `verify_delivery.py` | 交付物双向核验（图片引用有效 + “声称重绘/见图/见表/图例表”处有实物）与实物统计（图片、SVG、表格、各类块、目录项），输出 Markdown 报告 | `python scripts/verify_delivery.py <讲义.md> --out <核验报告.md>` |
 
 ## examples
 

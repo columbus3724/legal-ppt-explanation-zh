@@ -6,7 +6,8 @@ r"""讲义 Markdown → 自包含 HTML（默认）／XeLaTeX 源（按需 PDF）
     python convert_md.py <讲义.md> --out <讲义.tex> --format tex [--pdf]
 
 HTML：内嵌 CSS、系统字体、不引用外部资源；图片以 base64 内嵌，断网可读；
-      自动生成可点击目录（h2/h3 锚点）、每单元末尾与悬浮按钮“返回目录”，
+      暖纸色衬线版式（templates/讲义样式.html）；自动生成可点击目录（h2/h3 锚点）与
+      右下角“回到顶部”；支持 h4 分类标题、按缩进嵌套的有序/无序列表、图片卡片与图注；
       裸 URL 与 [文字](url) 一律渲染为可点击超链接。
 TeX：使用 templates/讲义模板.tex；--pdf 时调用 xelatex 实际编译，失败即报错，不声称已生成；
       生成可点击目录页与 PDF 书签（\pdfbookmark），URL 渲染为 \url。
@@ -185,7 +186,50 @@ def image_html(line, base_dir):
     img = (base_dir / rel).resolve()
     data = base64.b64encode(img.read_bytes()).decode("ascii")
     mime = mimetypes.guess_type(img.name)[0] or "image/png"
-    return f'<p><img alt="{html.escape(alt)}" src="data:{mime};base64,{data}" style="max-width:100%"></p>'
+    return f'<p class="figure"><img alt="{html.escape(alt)}" src="data:{mime};base64,{data}"></p>'
+
+
+def render_list_html(kind, payload):
+    """把列表块渲染为支持嵌套的 ul/ol；续行并入上一项。"""
+    entries, last = [], None
+    for line in payload:
+        m = re.match(r"^(\s*)(?:([-*+])|(\d+)[.、])\s+(.*)$", line)
+        if m:
+            indent = len(m.group(1).replace("\t", "    "))
+            tag = "ol" if m.group(3) else "ul"
+            last = [indent, tag, m.group(4)]
+            entries.append(last)
+        elif last is not None:
+            last[2] += line.strip()
+    if not entries:
+        return ""
+    base = min(e[0] for e in entries)
+    parts, stack = [], []  # stack: (indent, tag, has_open_li)
+    for indent, tag, text in entries:
+        indent -= base
+        while stack and indent < stack[-1][0]:
+            top = stack.pop()
+            if top[2]:
+                parts.append("</li>")
+            parts.append(f"</{top[1]}>")
+        if stack and indent == stack[-1][0] and tag != stack[-1][1]:
+            top = stack.pop()
+            if top[2]:
+                parts.append("</li>")
+            parts.append(f"</{top[1]}>")
+        if not stack or indent > stack[-1][0]:
+            parts.append(f"<{tag}>")
+            stack.append([indent, tag, False])
+        elif stack[-1][2]:
+            parts.append("</li>")
+        parts.append(f"<li>{inline_html(text)}")
+        stack[-1][2] = True
+    while stack:
+        top = stack.pop()
+        if top[2]:
+            parts.append("</li>")
+        parts.append(f"</{top[1]}>")
+    return "".join(parts)
 
 
 # ---------- HTML ----------
@@ -207,9 +251,11 @@ def toc_html(items):
 def render_html(blocks, base_dir):
     out = []
     ids, toc_items = heading_ids(blocks)
+    prev_img = False
     for i, (kind, payload) in enumerate(blocks):
         if kind.startswith("h") and kind[1:].isdigit():
             level = int(kind[1:])
+            prev_img = False
             text = inline_html(payload)
             if level == 2:
                 cls = "unit" if payload.startswith("单元") else "aux"
@@ -222,13 +268,18 @@ def render_html(blocks, base_dir):
             img = image_html(payload[0], base_dir) if len(payload) == 1 else None
             if img:
                 out.append(img)
+                prev_img = True
                 continue
             text = join_lines(payload)
             if text.startswith("来源："):
                 out.append(f'<p class="src">{inline_html(text)}</p>')
+            elif prev_img and text.startswith(("图 ", "原页图", "课件原页图", "图1", "图2", "图3", "图4", "图5", "图6", "图7", "图8", "图9")):
+                out.append(f'<p class="caption">{inline_html(text)}</p>')
             else:
                 out.append(f"<p>{inline_html(text)}</p>")
+            prev_img = False
         elif kind == "bq":
+            prev_img = False
             bq_kind, buf = payload
             paras, cur = [], []
             for l in buf:
@@ -250,6 +301,7 @@ def render_html(blocks, base_dir):
                 body_parts.append(f"<p{cls}>{inline_html(text)}</p>")
             out.append(f'<blockquote class="{bq_kind}">{"".join(body_parts)}</blockquote>')
         elif kind == "table":
+            prev_img = False
             rows = table_rows(payload)
             if not rows:
                 continue
@@ -259,18 +311,13 @@ def render_html(blocks, base_dir):
                         for r in body)
             out.append(f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>")
         elif kind in ("ul", "ol"):
-            items = []
-            for l in payload:
-                m = re.match(r"^\s*(?:[-*+]|\d+[.、])\s+(.*)$", l)
-                if m:
-                    items.append(m.group(1))
-                elif items:
-                    items[-1] += l.strip()
-            lis = "".join(f"<li>{inline_html(t)}</li>" for t in items)
-            out.append(f"<{kind}>{lis}</{kind}>")
+            prev_img = False
+            out.append(render_list_html(kind, payload))
         elif kind == "code":
+            prev_img = False
             out.append("<pre><code>" + html.escape("\n".join(payload[1])) + "</code></pre>")
         elif kind == "hr":
+            prev_img = False
             out.append("<hr>")
     body = "\n".join(out)
     # 右下角常驻“回到顶部”：回正文顶部（目录栏固定在左侧，不受页面滚动影响）
@@ -392,7 +439,7 @@ def main():
         tpl = (tpl_dir / "讲义样式.html").read_text(encoding="utf-8")
         body = render_html(blocks, src.parent)
         out.write_text(tpl.replace("{{TITLE}}", html.escape(title)).replace("{{BODY}}", body),
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
         text = out.read_text(encoding="utf-8")
         external = re.findall(
             r'<(?:img|script|iframe|link|source|video|audio)[^>]*\s(?:src|href)="(?!data:)([^"]+)"', text)
@@ -408,7 +455,7 @@ def main():
     else:
         tpl = (tpl_dir / "讲义模板.tex").read_text(encoding="utf-8")
         out.write_text(tpl.replace("{{TITLE}}", title).replace("{{BODY}}", render_tex(blocks, src.parent)),
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
         print(f"已生成 TeX：{out}")
         if args.pdf:
             pdf = out.with_suffix(".pdf")

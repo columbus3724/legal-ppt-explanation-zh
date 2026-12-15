@@ -6,86 +6,184 @@
 <title>物权法专题_善意取得_核心讲义</title>
 <style>
 :root{
-  --title-fg:#1F3864; --title-bg:#E4EDF7;
-  --sub-fg:#2E5C8A;   --sub-bg:#F0F5FA;
-  --key-bg:#FFF3DD;   --key-bar:#C99A2E;
-  --quote-bg:#F3F4F6; --law-bg:#F3F4F6; --law-bar:#2E5C8A;
-  --case-border:#2E5C8A; --text:#1F2328; --muted:#5a6472;
+  --paper:#fbf9f4; --ink:#22201d; --ink2:#4a453e; --ink3:#7a7267;
+  --line:#e2dbcd; --line2:#cfc5b2;
+  --title-fg:#8c2b2b; --title-bg:#f7ece8; --title-line:#e0bfb4;
+  --sub-fg:#31556e;   --sub-bg:#eaf0f4;
+  --key-bg:#f8f1df;   --key-bar:#8a6a1f;
+  --quote-bg:#f5f1e8; --law-bg:#fdfbf6; --law-bar:#8c2b2b;
+  --case-border:#31556e; --text:var(--ink); --muted:var(--ink3);
+  --mono:"Consolas","Courier New",monospace;
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong",SimSun,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif;
 }
 *{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
-  margin:0; padding:0;
-  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
-  font-size:16px; line-height:1.85; color:var(--text); background:#fff;
+  margin:0; padding:0 0 0 302px;
+  font-family:var(--serif);
+  font-size:16.5px; line-height:1.95; color:var(--ink); background:var(--paper);
+  -webkit-font-smoothing:antialiased;
 }
 main.doc{
-  max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem 1.5rem;
+  max-width:900px; margin:0 auto; padding:3.2rem 3rem 6rem 3.4rem;
   text-align:justify; text-justify:inter-ideograph;
 }
-h2{font-size:1.35rem;font-weight:700;color:var(--title-fg);line-height:1.5;
-  margin:2.6rem 0 .8rem;padding:.55rem .9rem;border-left:6px solid var(--title-fg);
-  background:#F7FAFD;}
-h2.unit{font-size:1.5rem;background:var(--title-bg);break-after:avoid;}
-h2.aux{font-size:1.2rem;background:var(--sub-bg);border-left-width:4px;}
-h3{font-size:1.12rem;font-weight:700;color:var(--sub-fg);background:var(--sub-bg);
-  padding:.3rem .7rem;margin:1.7rem 0 .7rem;break-after:avoid;}
-p{margin:.75rem 0;}
-p.src{font-size:.86rem;color:var(--muted);margin:.35rem 0 1.1rem;text-align:left;}
-blockquote{margin:1rem 0;padding:.85rem 1rem;border:0;}
-blockquote.quote{background:var(--quote-bg);}
-blockquote.law{background:var(--law-bg);border-left:5px solid var(--law-bar);}
-blockquote.law p.meta{font-size:.84rem;color:var(--muted);margin:.5rem 0 0;line-height:1.7;}
-blockquote.key{background:var(--key-bg);border-left:5px solid var(--key-bar);font-weight:600;}
-blockquote p{margin:.35rem 0;}
-div.case{border:1px solid var(--case-border);background:#fff;padding:.85rem 1rem;margin:1rem 0;}
-div.case p{margin:.4rem 0;}
-div.key{background:var(--key-bg);border-left:5px solid var(--key-bar);padding:.6rem .9rem;margin:1rem 0;font-weight:600;}
-strong{font-weight:700;}
-code{font-family:Consolas,"Courier New",monospace;font-size:.94em;background:#F1F3F5;padding:.05rem .3rem;}
-ul,ol{margin:.6rem 0 .9rem;padding-left:1.6rem;}
-li{margin:.3rem 0;}
-li>p{margin:.2rem 0;}
-table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;}
-th,td{border:1px solid #D5DBE3;padding:.45rem .6rem;vertical-align:top;text-align:left;}
-th{background:var(--sub-bg);color:var(--title-fg);font-weight:700;}
-tbody tr:nth-child(even){background:#FAFBFC;}
-hr{border:0;border-top:1px solid #E3E7EC;margin:2.2rem 0;}
-pre{background:#F6F8FA;padding:.8rem 1rem;overflow-x:auto;}
-a{color:var(--sub-fg);text-underline-offset:2px;}
-a:hover{color:var(--title-fg);}
-mark.term{background:none;color:inherit;font-weight:600;
-  border-bottom:2px dotted var(--key-bar);padding-bottom:1px;}
-aside.toc{
-  position:fixed;left:0;top:0;bottom:0;width:272px;z-index:50;
-  border-right:1px solid #D5DBE3;background:#FAFBFC;
-  padding:1.2rem 1rem 2rem;overflow-y:auto;font-size:.92rem;line-height:1.6;
+h1{
+  font-size:2rem; line-height:1.35; letter-spacing:.02em; color:var(--ink);
+  margin:0 0 1.4rem; padding-bottom:1.1rem; border-bottom:3px double var(--line2);
 }
-aside.toc .toc-title{font-weight:700;font-size:1.05rem;color:var(--title-fg);margin-bottom:.6rem;}
-aside.toc ol.toc-list{margin:0;padding-left:1.2rem;}
-aside.toc li.toc-l2{font-weight:600;margin:.35rem 0;}
-aside.toc li.toc-l3{margin:.1rem 0;color:var(--muted);font-size:.88rem;}
+h2{
+  font-size:1.5rem; font-weight:700; color:var(--title-fg); line-height:1.5;
+  margin:2.9rem 0 1rem; padding:.65rem .95rem;
+  background:var(--title-bg); border-left:6px solid var(--title-fg);
+  border-radius:0 6px 6px 0; letter-spacing:.02em; break-after:avoid;
+}
+h2.unit{font-size:1.6rem;}
+h2.aux{font-size:1.25rem;color:var(--sub-fg);background:var(--sub-bg);
+  border-left:5px solid var(--sub-fg);}
+h3{
+  font-size:1.18rem; font-weight:700; color:var(--ink); line-height:1.55;
+  margin:2.2rem 0 .8rem; padding:.1rem 0 .1rem .75rem;
+  border-left:4px solid var(--title-fg); background:none; break-after:avoid;
+}
+h4{
+  font-size:1.04rem; font-weight:700; color:var(--sub-fg); line-height:1.55;
+  margin:1.6rem 0 .5rem; break-after:avoid;
+}
+p{margin:0 0 1.05em;}
+p.src{
+  font-family:var(--sans); font-size:.78rem; color:var(--ink3);
+  line-height:1.7; text-align:left; margin:-.35rem 0 1.55rem;
+  padding-bottom:.85rem; border-bottom:1px dotted var(--line);
+}
+p.figure{
+  margin:1.4rem 0 .45rem; padding:.85rem; text-align:center;
+  background:#fff; border:1px solid var(--line); border-radius:6px;
+  box-shadow:0 1px 4px rgba(60,45,20,.05); break-inside:avoid;
+}
+p.figure img{max-width:100%; height:auto; display:block; margin:0 auto; border-radius:3px;}
+p.caption{
+  font-family:var(--sans); font-size:.78rem; color:var(--ink3); line-height:1.75;
+  text-align:center; margin:0 0 1.55rem;
+}
+blockquote{
+  margin:1.25rem 0; padding:1rem 1.25rem; border:0; border-radius:6px;
+  font-size:.98em;
+}
+blockquote p{margin:.55em 0;}
+blockquote p:last-child{margin-bottom:0;}
+blockquote.quote{
+  background:var(--quote-bg); border-left:4px solid var(--line2); color:var(--ink2);
+}
+blockquote.law{
+  background:var(--law-bg); border:1px solid var(--title-line);
+  border-left:5px solid var(--law-bar);
+}
+blockquote.law p.meta{
+  font-family:var(--sans); font-size:.8rem; color:var(--ink3);
+  line-height:1.7; margin:.65rem 0 0;
+}
+blockquote.key,div.key{
+  background:var(--key-bg); border-left:5px solid var(--key-bar);
+  border-radius:0 6px 6px 0; font-weight:600; color:#5c4512;
+}
+div.key{padding:.8rem 1.1rem; margin:1.25rem 0;}
+div.case{
+  background:#fff; border:1px solid var(--line2); border-left:5px solid var(--case-border);
+  border-radius:0 6px 6px 0; padding:1rem 1.25rem; margin:1.25rem 0;
+  box-shadow:0 1px 3px rgba(60,45,20,.04);
+}
+div.case p{margin:.45rem 0;}
+strong{font-weight:700; color:var(--ink);}
+code{
+  font-family:var(--mono); font-size:.9em; background:#f1ece0;
+  padding:.05rem .3rem; border-radius:3px;
+}
+ul,ol{margin:.45rem 0 1.2rem; padding-left:1.75em;}
+li{margin:.35rem 0; line-height:1.9;}
+li>p{margin:.25rem 0;}
+li>ul,li>ol{margin:.3rem 0 .5rem;}
+ul>li::marker{color:var(--title-fg);}
+ol>li::marker{color:var(--title-fg); font-family:var(--sans); font-weight:600;}
+ul ul{list-style-type:circle;}
+ul ul ul{list-style-type:square;}
+ol ol{list-style-type:lower-alpha;}
+ol ol ol{list-style-type:lower-roman;}
+table{
+  width:100%; border-collapse:collapse; margin:1.3rem 0 1.7rem;
+  font-family:var(--sans); font-size:14.5px; line-height:1.7; background:#fff;
+  box-shadow:0 0 0 1px var(--line);
+}
+th,td{border:1px solid var(--line); padding:8px 11px; vertical-align:top; text-align:left;}
+th{background:#f2ede1; color:var(--ink); font-weight:700; letter-spacing:.02em;}
+tbody tr:nth-child(even){background:#faf7f0;}
+hr{border:0; border-top:1px solid var(--line); margin:2.8rem 0;}
+pre{background:#f5f1e8; padding:.9rem 1.1rem; overflow-x:auto; border-radius:5px;}
+a{color:var(--sub-fg); text-underline-offset:2px;}
+a:hover{color:var(--title-fg);}
+mark.term{
+  background:none; color:inherit; font-weight:600;
+  border-bottom:2px dotted var(--key-bar); padding-bottom:1px;
+}
+/* ---------- 左侧固定目录 ---------- */
+aside.toc{
+  position:fixed; left:0; top:0; bottom:0; width:302px; z-index:50;
+  background:#f5f1e8; border-right:1px solid var(--line);
+  padding:22px 18px 60px; overflow-y:auto;
+  font-family:var(--sans); font-size:13px; line-height:1.55;
+}
+aside.toc .toc-title{
+  font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.06em;
+  color:var(--title-fg); border-bottom:2px solid var(--title-line);
+  padding-bottom:12px; margin-bottom:14px;
+}
+aside.toc ol.toc-list{list-style:none; margin:0; padding:0;}
+aside.toc li.toc-l2{font-weight:700; margin:14px 0 4px; break-inside:avoid;}
+aside.toc li.toc-l2>a{
+  display:block; color:var(--ink); padding:4px 0 4px;
+  border-bottom:1px solid var(--line);
+}
+aside.toc li.toc-l3{margin:0; font-size:12.3px; font-weight:400;}
+aside.toc li.toc-l3>a{
+  display:block; color:var(--ink2); text-decoration:none;
+  padding:2.5px 0 2.5px 9px; border-left:2px solid transparent;
+}
 aside.toc a{text-decoration:none;}
-aside.toc a:hover{text-decoration:underline;}
-aside.toc a.toc-top{display:block;margin-top:1rem;font-size:.86rem;color:var(--muted);cursor:pointer;}
-a.back-top{position:fixed;right:1rem;bottom:1rem;z-index:99;background:#fff;
-  border:1px solid #D5DBE3;border-radius:4px;padding:.35rem .75rem;font-size:.9rem;
-  text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.12);}
-a.back-top:hover{background:var(--sub-bg);}
-body{padding-left:272px;}
-h2[id],h3[id]{scroll-margin-top:1rem;}
-@media (max-width:900px){
+aside.toc li.toc-l2>a:hover{color:var(--title-fg);}
+aside.toc li.toc-l3>a:hover{color:var(--title-fg); border-left-color:var(--title-line);}
+aside.toc a.toc-top{
+  display:block; margin-top:16px; padding:7px 10px; text-align:center;
+  font-size:12px; color:var(--ink2); background:#fff;
+  border:1px solid var(--line2); border-radius:4px; cursor:pointer;
+}
+aside.toc a.toc-top:hover{background:var(--title-bg); border-color:var(--title-line); color:var(--title-fg);}
+a.back-top{
+  position:fixed; right:22px; bottom:22px; z-index:99;
+  background:#fff; border:1px solid var(--line2); border-radius:20px;
+  padding:7px 15px; font-family:var(--sans); font-size:12.5px;
+  color:var(--ink2); text-decoration:none; box-shadow:0 2px 6px rgba(60,45,20,.08);
+}
+a.back-top:hover{background:var(--title-bg); color:var(--title-fg);}
+h1[id],h2[id],h3[id],h4[id]{scroll-margin-top:1rem;}
+@media (max-width:980px){
   body{padding-left:0;}
-  aside.toc{position:static;width:auto;border-right:0;border-bottom:1px solid #D5DBE3;
-    max-height:40vh;}
+  main.doc{padding:2rem 1.25rem 4rem;}
+  aside.toc{
+    position:static; width:auto; height:auto; max-height:42vh;
+    border-right:0; border-bottom:1px solid var(--line);
+    padding:1rem 1.1rem 1.2rem;
+  }
 }
 @media print{
-  body{padding-left:0;font-size:11.5pt;}
-  main.doc{max-width:none;padding:0;}
-  h2.unit,h3{break-after:avoid;}
-  blockquote,div.case,div.key,tr{break-inside:avoid;}
+  body{padding-left:0; background:#fff; font-size:11pt; line-height:1.8;}
+  main.doc{max-width:none; padding:0;}
+  h2.unit,h3,h4{break-after:avoid;}
+  p{orphans:3; widows:3;}
+  p.figure,blockquote,div.case,div.key,tr{break-inside:avoid;}
   table{break-inside:auto;}
-  aside.toc{display:none;}
-  a.back-top{display:none;}
+  aside.toc,a.back-top{display:none;}
+  a{color:inherit; text-decoration:none;}
 }
 </style>
 </head>
@@ -123,8 +221,8 @@ h2[id],h3[id]{scroll-margin-top:1rem;}
 <h3 id="sec-11">课件原句</h3>
 <blockquote class="quote"><p>受让人受让时是否善意？</p><p>是否以合理的价格转让？</p><p>是否已登记或者已交付？</p><p>受让人取得所有权</p><p>不取得：所有权人有权追回</p></blockquote>
 <h3 id="sec-12">图示与图例</h3>
-<p><img alt="图 1　善意取得判断流程（依知识点重绘）" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDYwIiB2aWV3Qm94PSIwIDAgNzYwIDQ2MCIgZm9udC1mYW1pbHk9IidNaWNyb3NvZnQgWWFIZWknLCdQaW5nRmFuZyBTQycsJ05vdG8gU2FucyBDSksgU0MnLHNhbnMtc2VyaWYiPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiIGZpbGw9IiMxRjM4NjQiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NjAiIGZpbGw9IiNGRkZGRkYiLz4KCiAgPCEtLSDopoHku7bkuIAgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iNjQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPl+iuqeaXtuaYr+WQpuWWhOaEj++8nzwvdGV4dD4KCiAgPCEtLSDopoHku7bkuowgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjEzMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1NiIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIyMDAiIHk9IjE2NCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5piv5ZCm5Lul5ZCI55CG55qE5Lu35qC86L2s6K6p77yfPC90ZXh0PgoKICA8IS0tIOimgeS7tuS4iSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iMjY0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMUYzODY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmK/lkKblt7LnmbvorrDmiJbogIXlt7LkuqTku5jvvJ88L3RleHQ+CgogIDwhLS0g5Y+W5b6XIC0tPgogIDxyZWN0IHg9IjQwIiB5PSIzNDAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjRTJFRkRBIiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIzNzAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPluW+l+aJgOacieadgzwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjM5NiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Y6f5omA5pyJ5p2D5Lq65Y+v5ZCR5peg5aSE5YiG5p2D5Lq66K+35rGC5o2f5a6z6LWU5YG/PC90ZXh0PgoKICA8IS0tIOi/veWbniAtLT4KICA8cmVjdCB4PSI0NjAiIHk9IjExMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxNDAiIHJ4PSI2IiBmaWxsPSIjRkNFNEU0IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNTkwIiB5PSIxNzIiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jeWPluW+lzwvdGV4dD4KICA8dGV4dCB4PSI1OTAiIHk9IjE5OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5omA5pyJ5p2D5Lq65pyJ5p2D6L+95ZuePC90ZXh0PgoKICA8IS0tIOaYr++8muWQkeS4iyAtLT4KICA8bGluZSB4MT0iMjAwIiB5MT0iODYiIHgyPSIyMDAiIHkyPSIxMjgiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMjE0IiB5PSIxMTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuaYrzwvdGV4dD4KCiAgPGxpbmUgeDE9IjIwMCIgeTE9IjE4NiIgeDI9IjIwMCIgeTI9IjIyOCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIyMTQiIHk9IjIxMiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5pivPC90ZXh0PgoKICA8bGluZSB4MT0iMjAwIiB5MT0iMjg2IiB4Mj0iMjAwIiB5Mj0iMzM4IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjIxNCIgeT0iMzE2IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7mmK88L3RleHQ+CgogIDwhLS0g5ZCm77ya5ZCR5Y+zIC0tPgogIDxsaW5lIHgxPSIzNjAiIHkxPSI1OCIgeDI9IjQ1OCIgeTI9IjE0MCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9Ijg4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7lkKY8L3RleHQ+CgogIDxsaW5lIHgxPSIzNjAiIHkxPSIxNTgiIHgyPSI0NTgiIHkyPSIxODAiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMzkyIiB5PSIxNjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuWQpjwvdGV4dD4KCiAgPGxpbmUgeDE9IjM2MCIgeTE9IjI1OCIgeDI9IjQ1OCIgeTI9IjIyMCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9IjI1MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5ZCmPC90ZXh0Pgo8L3N2Zz4K" style="max-width:100%"></p>
-<p>图 1　善意取得判断流程（讲解师依知识点重绘，非原页复制）。三个白底方框是依次审查的三项要件，右侧红底方框是三项中任一项不备时的后果，底部绿底方框是三项全部具备时的后果；箭头表示审查顺序，箭头旁的"是／否"表示该要件的核查结果。</p>
+<p class="figure"><img alt="图 1　善意取得判断流程（依知识点重绘）" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDYwIiB2aWV3Qm94PSIwIDAgNzYwIDQ2MCIgZm9udC1mYW1pbHk9IidNaWNyb3NvZnQgWWFIZWknLCdQaW5nRmFuZyBTQycsJ05vdG8gU2FucyBDSksgU0MnLHNhbnMtc2VyaWYiPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiIGZpbGw9IiMxRjM4NjQiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NjAiIGZpbGw9IiNGRkZGRkYiLz4KCiAgPCEtLSDopoHku7bkuIAgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iNjQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPl+iuqeaXtuaYr+WQpuWWhOaEj++8nzwvdGV4dD4KCiAgPCEtLSDopoHku7bkuowgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjEzMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1NiIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIyMDAiIHk9IjE2NCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5piv5ZCm5Lul5ZCI55CG55qE5Lu35qC86L2s6K6p77yfPC90ZXh0PgoKICA8IS0tIOimgeS7tuS4iSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iMjY0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMUYzODY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmK/lkKblt7LnmbvorrDmiJbogIXlt7LkuqTku5jvvJ88L3RleHQ+CgogIDwhLS0g5Y+W5b6XIC0tPgogIDxyZWN0IHg9IjQwIiB5PSIzNDAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjRTJFRkRBIiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIzNzAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPluW+l+aJgOacieadgzwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjM5NiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Y6f5omA5pyJ5p2D5Lq65Y+v5ZCR5peg5aSE5YiG5p2D5Lq66K+35rGC5o2f5a6z6LWU5YG/PC90ZXh0PgoKICA8IS0tIOi/veWbniAtLT4KICA8cmVjdCB4PSI0NjAiIHk9IjExMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxNDAiIHJ4PSI2IiBmaWxsPSIjRkNFNEU0IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNTkwIiB5PSIxNzIiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jeWPluW+lzwvdGV4dD4KICA8dGV4dCB4PSI1OTAiIHk9IjE5OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5omA5pyJ5p2D5Lq65pyJ5p2D6L+95ZuePC90ZXh0PgoKICA8IS0tIOaYr++8muWQkeS4iyAtLT4KICA8bGluZSB4MT0iMjAwIiB5MT0iODYiIHgyPSIyMDAiIHkyPSIxMjgiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMjE0IiB5PSIxMTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuaYrzwvdGV4dD4KCiAgPGxpbmUgeDE9IjIwMCIgeTE9IjE4NiIgeDI9IjIwMCIgeTI9IjIyOCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIyMTQiIHk9IjIxMiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5pivPC90ZXh0PgoKICA8bGluZSB4MT0iMjAwIiB5MT0iMjg2IiB4Mj0iMjAwIiB5Mj0iMzM4IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjIxNCIgeT0iMzE2IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7mmK88L3RleHQ+CgogIDwhLS0g5ZCm77ya5ZCR5Y+zIC0tPgogIDxsaW5lIHgxPSIzNjAiIHkxPSI1OCIgeDI9IjQ1OCIgeTI9IjE0MCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9Ijg4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7lkKY8L3RleHQ+CgogIDxsaW5lIHgxPSIzNjAiIHkxPSIxNTgiIHgyPSI0NTgiIHkyPSIxODAiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMzkyIiB5PSIxNjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuWQpjwvdGV4dD4KCiAgPGxpbmUgeDE9IjM2MCIgeTE9IjI1OCIgeDI9IjQ1OCIgeTI9IjIyMCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9IjI1MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5ZCmPC90ZXh0Pgo8L3N2Zz4K"></p>
+<p class="caption">图 1　善意取得判断流程（讲解师依知识点重绘，非原页复制）。三个白底方框是依次审查的三项要件，右侧红底方框是三项中任一项不备时的后果，底部绿底方框是三项全部具备时的后果；箭头表示审查顺序，箭头旁的"是／否"表示该要件的核查结果。</p>
 <table><thead><tr><th>编号</th><th>环节</th><th>由谁到谁</th><th>在判断中的作用</th></tr></thead><tbody><tr><td>1</td><td>受让时是否善意</td><td>受让人 → 审查者</td><td>核查受让人在受让时是否不知道且不应当知道出让人无处分权；结果为"否"时直接进入"不取得：所有权人有权追回"</td></tr><tr><td>2</td><td>是否以合理的价格转让</td><td>出让人与受让人 → 审查者</td><td>核查转让价格是否与交易当时的市场行情相当；结果为"否"时同样进入"不取得"</td></tr><tr><td>3</td><td>是否已登记或者已交付</td><td>登记机构／交付双方 → 审查者</td><td>核查应登记的不动产是否已登记、不需要登记的动产是否已交付；结果为"否"时同样进入"不取得"</td></tr><tr><td>4</td><td>受让人取得所有权</td><td>无处分权人 → 受让人</td><td>三项要件全部具备时，受让人取得所有权；原所有权人转为向无处分权人请求损害赔偿</td></tr></tbody></table>
 <blockquote class="key"><p>线型图例：实线箭头＝审查顺序与流向，箭头旁标注"是／否"＝该要件的核查结果；白底方框＝待核查的要件，红底方框＝不取得的后果，绿底方框＝取得的后果。</p></blockquote>
 <p>与原页图示的对照：原页三个要件方框与三个"不取得"方框之间用无标注的箭头连接，读者无法判断箭头表示"是"还是"否"，页面上也没有图例；本图在箭头旁补出"是／否"，并把三个内容相同的"不取得"方框合并为一个，避免同一结论重复三次。</p>
