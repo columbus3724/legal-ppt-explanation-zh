@@ -1,0 +1,26 @@
+文档许可：CC BY-NC-SA 4.0
+
+本仓库的文档与讲义内容（`skill/`、`docs/`、`templates/` 中的 Markdown 模板、
+`examples/` 下的说明与讲义正文）采用「知识共享 署名-非商业性使用-相同方式共享 4.0
+国际许可协议」（Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International，CC BY-NC-SA 4.0）授权。
+
+许可摘要（非法律文本，全文以官方文本为准）：
+- 署名（BY）：使用时须注明来源为本仓库，并保留上游来源说明。
+- 非商业性使用（NC）：不得用于商业目的。
+- 相同方式共享（SA）：改编后的作品须以相同许可分发。
+
+许可全文：<https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans>
+许可摘要：<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans>
+
+代码部分不适用本许可，另按根目录 `LICENSE` 的 MIT 条款授权。
+
+上游派生说明
+------------
+`skill/legal-ppt-explanation-zh/` 由上游 `ppt-explanation-zh`
+（<https://github.com/SakuyaInazaki/SKILL>）移植而来，章节骨架与多数机制条款源自上游。
+上游该目录**未声明许可证**，因此：
+
+1. 本许可只覆盖本仓库作者新增与改写的部分，不构成对上游原文的再许可；
+2. 转载、改编本仓库时，仍须自行确认上游原文的可用范围；
+3. 若上游作者后续为该目录补充许可证，本仓库将按其条款调整本说明。
