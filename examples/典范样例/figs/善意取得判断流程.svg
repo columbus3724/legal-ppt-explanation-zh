@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3864"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="460" fill="#FFFFFF"/>
+
+  <!-- 要件一 -->
+  <rect x="40" y="30" width="320" height="56" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="200" y="64" font-size="15" fill="#1F3864" text-anchor="middle">受让人受让时是否善意？</text>
+
+  <!-- 要件二 -->
+  <rect x="40" y="130" width="320" height="56" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="200" y="164" font-size="15" fill="#1F3864" text-anchor="middle">是否以合理的价格转让？</text>
+
+  <!-- 要件三 -->
+  <rect x="40" y="230" width="320" height="56" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="200" y="264" font-size="15" fill="#1F3864" text-anchor="middle">是否已登记或者已交付？</text>
+
+  <!-- 取得 -->
+  <rect x="40" y="340" width="320" height="76" rx="6" fill="#E2EFDA" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="200" y="370" font-size="15" fill="#1F3864" text-anchor="middle">受让人取得所有权</text>
+  <text x="200" y="396" font-size="13" fill="#1F3864" text-anchor="middle">原所有权人可向无处分权人请求损害赔偿</text>
+
+  <!-- 追回 -->
+  <rect x="460" y="110" width="260" height="140" rx="6" fill="#FCE4E4" stroke="#1F3864" stroke-width="1.5"/>
+  <text x="590" y="172" font-size="15" fill="#1F3864" text-anchor="middle">不取得</text>
+  <text x="590" y="198" font-size="13" fill="#1F3864" text-anchor="middle">所有权人有权追回</text>
+
+  <!-- 是：向下 -->
+  <line x1="200" y1="86" x2="200" y2="128" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="214" y="112" font-size="13" fill="#1F3864">是</text>
+
+  <line x1="200" y1="186" x2="200" y2="228" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="214" y="212" font-size="13" fill="#1F3864">是</text>
+
+  <line x1="200" y1="286" x2="200" y2="338" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="214" y="316" font-size="13" fill="#1F3864">是</text>
+
+  <!-- 否：向右 -->
+  <line x1="360" y1="58" x2="458" y2="140" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="88" font-size="13" fill="#1F3864">否</text>
+
+  <line x1="360" y1="158" x2="458" y2="180" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="160" font-size="13" fill="#1F3864">否</text>
+
+  <line x1="360" y1="258" x2="458" y2="220" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="252" font-size="13" fill="#1F3864">否</text>
+</svg>

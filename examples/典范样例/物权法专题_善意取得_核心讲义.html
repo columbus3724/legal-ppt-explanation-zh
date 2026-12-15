@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物权法专题_善意取得_核心讲义</title>
+<style>
+:root{
+  --title-fg:#1F3864; --title-bg:#E4EDF7;
+  --sub-fg:#2E5C8A;   --sub-bg:#F0F5FA;
+  --key-bg:#FFF3DD;   --key-bar:#C99A2E;
+  --quote-bg:#F3F4F6; --law-bg:#F3F4F6; --law-bar:#2E5C8A;
+  --case-border:#2E5C8A; --text:#1F2328; --muted:#5a6472;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  font-size:16px; line-height:1.85; color:var(--text); background:#fff;
+}
+main.doc{
+  max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem 1.5rem;
+  text-align:justify; text-justify:inter-ideograph;
+}
+h2{font-size:1.35rem;font-weight:700;color:var(--title-fg);line-height:1.5;
+  margin:2.6rem 0 .8rem;padding:.55rem .9rem;border-left:6px solid var(--title-fg);
+  background:#F7FAFD;}
+h2.unit{font-size:1.5rem;background:var(--title-bg);break-after:avoid;}
+h2.aux{font-size:1.2rem;background:var(--sub-bg);border-left-width:4px;}
+h3{font-size:1.12rem;font-weight:700;color:var(--sub-fg);background:var(--sub-bg);
+  padding:.3rem .7rem;margin:1.7rem 0 .7rem;break-after:avoid;}
+p{margin:.75rem 0;}
+p.src{font-size:.86rem;color:var(--muted);margin:.35rem 0 1.1rem;text-align:left;}
+blockquote{margin:1rem 0;padding:.85rem 1rem;border:0;}
+blockquote.quote{background:var(--quote-bg);}
+blockquote.law{background:var(--law-bg);border-left:5px solid var(--law-bar);}
+blockquote.law p.meta{font-size:.84rem;color:var(--muted);margin:.5rem 0 0;line-height:1.7;}
+blockquote.key{background:var(--key-bg);border-left:5px solid var(--key-bar);font-weight:600;}
+blockquote p{margin:.35rem 0;}
+div.case{border:1px solid var(--case-border);background:#fff;padding:.85rem 1rem;margin:1rem 0;}
+div.case p{margin:.4rem 0;}
+div.key{background:var(--key-bg);border-left:5px solid var(--key-bar);padding:.6rem .9rem;margin:1rem 0;font-weight:600;}
+strong{font-weight:700;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.94em;background:#F1F3F5;padding:.05rem .3rem;}
+ul,ol{margin:.6rem 0 .9rem;padding-left:1.6rem;}
+li{margin:.3rem 0;}
+li>p{margin:.2rem 0;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;}
+th,td{border:1px solid #D5DBE3;padding:.45rem .6rem;vertical-align:top;text-align:left;}
+th{background:var(--sub-bg);color:var(--title-fg);font-weight:700;}
+tbody tr:nth-child(even){background:#FAFBFC;}
+hr{border:0;border-top:1px solid #E3E7EC;margin:2.2rem 0;}
+pre{background:#F6F8FA;padding:.8rem 1rem;overflow-x:auto;}
+a{color:var(--sub-fg);text-underline-offset:2px;}
+a:hover{color:var(--title-fg);}
+mark.term{background:none;color:inherit;font-weight:600;
+  border-bottom:2px dotted var(--key-bar);padding-bottom:1px;}
+aside.toc{
+  position:fixed;left:0;top:0;bottom:0;width:272px;z-index:50;
+  border-right:1px solid #D5DBE3;background:#FAFBFC;
+  padding:1.2rem 1rem 2rem;overflow-y:auto;font-size:.92rem;line-height:1.6;
+}
+aside.toc .toc-title{font-weight:700;font-size:1.05rem;color:var(--title-fg);margin-bottom:.6rem;}
+aside.toc ol.toc-list{margin:0;padding-left:1.2rem;}
+aside.toc li.toc-l2{font-weight:600;margin:.35rem 0;}
+aside.toc li.toc-l3{margin:.1rem 0;color:var(--muted);font-size:.88rem;}
+aside.toc a{text-decoration:none;}
+aside.toc a:hover{text-decoration:underline;}
+aside.toc a.toc-top{display:block;margin-top:1rem;font-size:.86rem;color:var(--muted);cursor:pointer;}
+a.back-top{position:fixed;right:1rem;bottom:1rem;z-index:99;background:#fff;
+  border:1px solid #D5DBE3;border-radius:4px;padding:.35rem .75rem;font-size:.9rem;
+  text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+a.back-top:hover{background:var(--sub-bg);}
+body{padding-left:272px;}
+h2[id],h3[id]{scroll-margin-top:1rem;}
+@media (max-width:900px){
+  body{padding-left:0;}
+  aside.toc{position:static;width:auto;border-right:0;border-bottom:1px solid #D5DBE3;
+    max-height:40vh;}
+}
+@media print{
+  body{padding-left:0;font-size:11.5pt;}
+  main.doc{max-width:none;padding:0;}
+  h2.unit,h3{break-after:avoid;}
+  blockquote,div.case,div.key,tr{break-inside:avoid;}
+  table{break-inside:auto;}
+  aside.toc{display:none;}
+  a.back-top{display:none;}
+}
+</style>
+</head>
+<body>
+<aside id="toc" class="toc"><div class="toc-title">目录</div><ol class="toc-list"><li class="toc-l2"><a href="#sec-1">单元 1 善意取得要解决的利益冲突</a></li><li class="toc-l3"><a href="#sec-2">课件原句</a></li><li class="toc-l3"><a href="#sec-3">讲解</a></li><li class="toc-l2"><a href="#sec-4">单元 2 构成要件：三要件须同时具备</a></li><li class="toc-l3"><a href="#sec-5">课件原句</a></li><li class="toc-l3"><a href="#sec-6">规范依据</a></li><li class="toc-l3"><a href="#sec-7">讲解</a></li><li class="toc-l3"><a href="#sec-8">判断步骤</a></li><li class="toc-l3"><a href="#sec-9">易错点</a></li><li class="toc-l2"><a href="#sec-10">单元 3 判断流程与法律效果</a></li><li class="toc-l3"><a href="#sec-11">课件原句</a></li><li class="toc-l3"><a href="#sec-12">图示与图例</a></li><li class="toc-l3"><a href="#sec-13">规范依据</a></li><li class="toc-l3"><a href="#sec-14">讲解</a></li><li class="toc-l3"><a href="#sec-15">判断步骤</a></li><li class="toc-l2"><a href="#sec-16">单元 4 特殊情形对照：遗失物、动产上的原有权利、其他物权</a></li><li class="toc-l3"><a href="#sec-17">课件原句</a></li><li class="toc-l3"><a href="#sec-18">规范依据</a></li><li class="toc-l3"><a href="#sec-19">三种情形的后果对照（依原页底色重建）</a></li><li class="toc-l3"><a href="#sec-20">讲解</a></li><li class="toc-l3"><a href="#sec-21">易错点</a></li><li class="toc-l3"><a href="#sec-22">存疑与待核</a></li><li class="toc-l2"><a href="#sec-23">单元 5 讲解师补充与思考题作答</a></li><li class="toc-l3"><a href="#sec-24">讲解师补充</a></li><li class="toc-l3"><a href="#sec-25">思考题作答</a></li><li class="toc-l3"><a href="#sec-26">存疑与待核</a></li><li class="toc-l3"><a href="#sec-27">自检</a></li></ol><a class="toc-top" href="#toc" onclick="document.getElementById('toc').scrollTop=0;return false;">↑ 回到目录顶部</a></aside>
+<main class="doc" id="top">
+<h1>物权法专题：善意取得（核心讲义）</h1>
+<h2 class="unit" id="sec-1">单元 1 善意取得要解决的利益冲突</h2>
+<p class="src">来源：示例课件_善意取得.pptx 第 4 页（课件章节编号：一、问题的提出）｜对应条文：《中华人民共和国民法典》第三百一十一条｜模式：核心讲义</p>
+<h3 id="sec-2">课件原句</h3>
+<blockquote class="quote"><p>甲把借来的电脑卖给不知情的乙，甲没有处分权。</p><p>电脑的所有权人丙能否追回？</p><p>受让人乙能否取得所有权？</p><p>冲突的两端：所有权人的静的安全，交易相对人的动的安全。</p></blockquote>
+<h3 id="sec-3">讲解</h3>
+<p>无权处分场合下，出让人并没有处分权，却把物转让给了第三人。这时法律面对的是两个相互冲突的利益：原所有权人的所有权应当得到保护，这是<mark class="term">静的安全</mark>；而受让人如果已经支付了合理的价款并取得了公示外观，却可能因出让人无权处分而失去对物的占有与使用，这是<mark class="term">动的安全</mark>（交易安全）。</p>
+<p>善意取得制度就是在这两端之间作出的取舍：在满足法定条件时，法律让受让人直接取得所有权，原所有权人则转为向无处分权人主张损害赔偿。它不是对原所有权人的惩罚，而是把"追回物"与"取得物"之间的选择，交给一组可以事先判断的客观标准——受让人是否<mark class="term">善意</mark>、价格是否合理、是否已经完成登记或者交付。</p>
+<p>本讲以《中华人民共和国民法典》第三百一十一条至第三百一十三条为依据，属于内地法；港澳台地区与外国法上的对应制度不在本讲范围。</p>
+<h2 class="unit" id="sec-4">单元 2 构成要件：三要件须同时具备</h2>
+<p class="src">来源：示例课件_善意取得.pptx 第 5–6 页（课件章节编号：二、构成要件）｜对应条文：《中华人民共和国民法典》第三百一十一条第一款｜模式：核心讲义</p>
+<h3 id="sec-5">课件原句</h3>
+<blockquote class="quote"><p>无处分权人将不动产或者动产转让给受让人的，所有权人有权追回；除法律另有规定外，符合下列情形的，受让人取得该不动产或者动产的所有权：</p><p>（一）受让人受让该不动产或者动产时是善意；</p><p>（二）以合理的价格转让；</p><p>（三）转让的不动产或者动产依照法律规定应当登记的已经登记，不需要登记的已经交付给受让人。</p></blockquote>
+<blockquote class="quote"><p>（一）受让人善意</p><p>善意：受让时不知道、也不应当知道出让人无处分权</p><p>恶意受让不适用</p><p>（二）以合理的价格转让</p><p>价格是否合理，按交易当时的市场行情判断</p><p>（三）已登记或者已交付</p><p>不动产：依照法律规定应当登记的已经登记</p><p>动产：不需要登记的已经交付给受让人</p><p>三项要件必须同时具备</p></blockquote>
+<h3 id="sec-6">规范依据</h3>
+<blockquote class="law"><p>无处分权人将不动产或者动产转让给受让人的，所有权人有权追回；除法律另有规定外，符合下列情形的，受让人取得该不动产或者动产的所有权：</p><p>（一）受让人受让该不动产或者动产时是善意；</p><p>（二）以合理的价格转让；</p><p>（三）转让的不动产或者动产依照法律规定应当登记的已经登记，不需要登记的已经交付给受让人。</p><p class="meta">——《中华人民共和国民法典》第三百一十一条第一款｜版本：2020 年 5 月 28 日通过，现行有效，施行日期 2021-01-01来源：北大法宝条文检索（现行有效）；与最高人民法院官网所载民法典正文比对一致（官方站点正文摘要级比对），核验于 2026-12-15；官方文本可于国家法律法规数据库 <a href="https://flk.npc.gov.cn" target="_blank" rel="noopener noreferrer">https://flk.npc.gov.cn</a> 核对</p></blockquote>
+<h3 id="sec-7">讲解</h3>
+<p>第一款先给出原则，再给出例外：无处分权人转让的，<mark class="term">原所有权人</mark>有权追回；只有同时符合三项情形时，受让人才取得所有权。三项要件是并列关系，缺一即回到"所有权人有权追回"的规则。</p>
+<p>第一项要求受让人在受让时是善意的。善意指的是受让人不知道、也不应当知道出让人没有处分权；判断的时点被法律限定在"受让该不动产或者动产时"，受让之后才知道的，不影响已经成立的善意取得。恶意的受让人自始不适用本条。</p>
+<p>第二项要求以<mark class="term">合理的价格</mark>转让。这一要件的作用是把无偿取得与明显失衡的交易排除在外：价格是否合理，按交易当时的市场行情判断，明显低于市场的价格往往同时构成"应当知道"的线索，但二者是不同要件，不能相互替代。</p>
+<p>第三项要求完成公示：依照法律规定应当登记的不动产已经登记，不需要登记的动产已经交付给受让人。这一项把物权变动的时间点与善意取得的完成时点对齐，避免出现"受让人取得了所有权但公示外观仍指向他人"的分裂状态。</p>
+<h3 id="sec-8">判断步骤</h3>
+<blockquote class="key"><p>先确定受让时点，再按"善意—价格—公示"三项依次核查，三项全部具备才发生善意取得。</p></blockquote>
+<ol><li>确定受让时点，核查受让人在该时点是否不知道且不应当知道出让人无处分权。</li><li>核查转让价格是否与交易当时的市场行情相当。</li><li>核查是否已完成登记（应登记的不动产）或者交付（不需要登记的动产）。</li><li>三项同时具备的，受让人取得所有权；任一项不备的，原所有权人有权追回。</li></ol>
+<h3 id="sec-9">易错点</h3>
+<ul><li>把"合理价格"等同于"善意"：价格明显不合理可以成为推定受让人应当知道的线索，但二者仍须分别判断。</li><li>忽略"受让时"这一时点：以受让之后才知悉无权处分为由否定善意取得，与条文限定不符。</li><li>只看是否付款、不看是否登记或交付：第三项要件指向的是公示，而不是价款支付本身。</li></ul>
+<h2 class="unit" id="sec-10">单元 3 判断流程与法律效果</h2>
+<p class="src">来源：示例课件_善意取得.pptx 第 7 页（课件章节编号：三、判断流程）｜对应条文：《中华人民共和国民法典》第三百一十一条第一款、第二款｜模式：核心讲义</p>
+<h3 id="sec-11">课件原句</h3>
+<blockquote class="quote"><p>受让人受让时是否善意？</p><p>是否以合理的价格转让？</p><p>是否已登记或者已交付？</p><p>受让人取得所有权</p><p>不取得：所有权人有权追回</p></blockquote>
+<h3 id="sec-12">图示与图例</h3>
+<p><img alt="图 1　善意取得判断流程（依知识点重绘）" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDYwIiB2aWV3Qm94PSIwIDAgNzYwIDQ2MCIgZm9udC1mYW1pbHk9IidNaWNyb3NvZnQgWWFIZWknLCdQaW5nRmFuZyBTQycsJ05vdG8gU2FucyBDSksgU0MnLHNhbnMtc2VyaWYiPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiIGZpbGw9IiMxRjM4NjQiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NjAiIGZpbGw9IiNGRkZGRkYiLz4KCiAgPCEtLSDopoHku7bkuIAgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iNjQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPl+iuqeaXtuaYr+WQpuWWhOaEj++8nzwvdGV4dD4KCiAgPCEtLSDopoHku7bkuowgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjEzMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1NiIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIyMDAiIHk9IjE2NCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5piv5ZCm5Lul5ZCI55CG55qE5Lu35qC86L2s6K6p77yfPC90ZXh0PgoKICA8IS0tIOimgeS7tuS4iSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMjMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2IiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iMjY0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMUYzODY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmK/lkKblt7LnmbvorrDmiJbogIXlt7LkuqTku5jvvJ88L3RleHQ+CgogIDwhLS0g5Y+W5b6XIC0tPgogIDxyZWN0IHg9IjQwIiB5PSIzNDAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjRTJFRkRBIiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMjAwIiB5PSIzNzAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWPl+iuqeS6uuWPluW+l+aJgOacieadgzwvdGV4dD4KICA8dGV4dCB4PSIyMDAiIHk9IjM5NiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Y6f5omA5pyJ5p2D5Lq65Y+v5ZCR5peg5aSE5YiG5p2D5Lq66K+35rGC5o2f5a6z6LWU5YG/PC90ZXh0PgoKICA8IS0tIOi/veWbniAtLT4KICA8cmVjdCB4PSI0NjAiIHk9IjExMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxNDAiIHJ4PSI2IiBmaWxsPSIjRkNFNEU0IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNTkwIiB5PSIxNzIiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjM4NjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jeWPluW+lzwvdGV4dD4KICA8dGV4dCB4PSI1OTAiIHk9IjE5OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5omA5pyJ5p2D5Lq65pyJ5p2D6L+95ZuePC90ZXh0PgoKICA8IS0tIOaYr++8muWQkeS4iyAtLT4KICA8bGluZSB4MT0iMjAwIiB5MT0iODYiIHgyPSIyMDAiIHkyPSIxMjgiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMjE0IiB5PSIxMTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuaYrzwvdGV4dD4KCiAgPGxpbmUgeDE9IjIwMCIgeTE9IjE4NiIgeDI9IjIwMCIgeTI9IjIyOCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIyMTQiIHk9IjIxMiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5pivPC90ZXh0PgoKICA8bGluZSB4MT0iMjAwIiB5MT0iMjg2IiB4Mj0iMjAwIiB5Mj0iMzM4IiBzdHJva2U9IiMxRjM4NjQiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDx0ZXh0IHg9IjIxNCIgeT0iMzE2IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7mmK88L3RleHQ+CgogIDwhLS0g5ZCm77ya5ZCR5Y+zIC0tPgogIDxsaW5lIHgxPSIzNjAiIHkxPSI1OCIgeDI9IjQ1OCIgeTI9IjE0MCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9Ijg4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMUYzODY0Ij7lkKY8L3RleHQ+CgogIDxsaW5lIHgxPSIzNjAiIHkxPSIxNTgiIHgyPSI0NTgiIHkyPSIxODAiIHN0cm9rZT0iIzFGMzg2NCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHRleHQgeD0iMzkyIiB5PSIxNjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxRjM4NjQiPuWQpjwvdGV4dD4KCiAgPGxpbmUgeDE9IjM2MCIgeTE9IjI1OCIgeDI9IjQ1OCIgeTI9IjIyMCIgc3Ryb2tlPSIjMUYzODY0IiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8dGV4dCB4PSIzOTIiIHk9IjI1MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFGMzg2NCI+5ZCmPC90ZXh0Pgo8L3N2Zz4K" style="max-width:100%"></p>
+<p>图 1　善意取得判断流程（讲解师依知识点重绘，非原页复制）。三个白底方框是依次审查的三项要件，右侧红底方框是三项中任一项不备时的后果，底部绿底方框是三项全部具备时的后果；箭头表示审查顺序，箭头旁的"是／否"表示该要件的核查结果。</p>
+<table><thead><tr><th>编号</th><th>环节</th><th>由谁到谁</th><th>在判断中的作用</th></tr></thead><tbody><tr><td>1</td><td>受让时是否善意</td><td>受让人 → 审查者</td><td>核查受让人在受让时是否不知道且不应当知道出让人无处分权；结果为"否"时直接进入"不取得：所有权人有权追回"</td></tr><tr><td>2</td><td>是否以合理的价格转让</td><td>出让人与受让人 → 审查者</td><td>核查转让价格是否与交易当时的市场行情相当；结果为"否"时同样进入"不取得"</td></tr><tr><td>3</td><td>是否已登记或者已交付</td><td>登记机构／交付双方 → 审查者</td><td>核查应登记的不动产是否已登记、不需要登记的动产是否已交付；结果为"否"时同样进入"不取得"</td></tr><tr><td>4</td><td>受让人取得所有权</td><td>无处分权人 → 受让人</td><td>三项要件全部具备时，受让人取得所有权；原所有权人转为向无处分权人请求损害赔偿</td></tr></tbody></table>
+<blockquote class="key"><p>线型图例：实线箭头＝审查顺序与流向，箭头旁标注"是／否"＝该要件的核查结果；白底方框＝待核查的要件，红底方框＝不取得的后果，绿底方框＝取得的后果。</p></blockquote>
+<p>与原页图示的对照：原页三个要件方框与三个"不取得"方框之间用无标注的箭头连接，读者无法判断箭头表示"是"还是"否"，页面上也没有图例；本图在箭头旁补出"是／否"，并把三个内容相同的"不取得"方框合并为一个，避免同一结论重复三次。</p>
+<h3 id="sec-13">规范依据</h3>
+<blockquote class="law"><p>受让人依据前款规定取得不动产或者动产的所有权的，原所有权人有权向无处分权人请求损害赔偿。</p><p class="meta">——《中华人民共和国民法典》第三百一十一条第二款｜版本：2020 年 5 月 28 日通过，现行有效，施行日期 2021-01-01来源：北大法宝条文检索（现行有效）；与最高人民法院官网、司法部官网所载民法典正文比对一致（官方站点正文摘要级比对），核验于 2026-12-15</p></blockquote>
+<h3 id="sec-14">讲解</h3>
+<p>善意取得成立的法律效果是双重的。对受让人而言，取得所有权的时间点与公示完成的时间点一致，受让人取得的是完整的所有权；对原所有权人而言，所有权并未"消失"，而是转化为一项针对无处分权人的<mark class="term">损害赔偿请求权</mark>。第二款正是这一转化的规范依据。</p>
+<p>需要注意的是，第二款的请求权指向的是无处分权人，而不是受让人。原所有权人不能既要求受让人返还原物、又向无处分权人请求损害赔偿；善意取得成立时，物的归属已经确定，救济路径只剩损害赔偿。</p>
+<h3 id="sec-15">判断步骤</h3>
+<blockquote class="key"><p>善意取得成立后，原所有权人的救济对象是无处分权人，救济内容是损害赔偿。</p></blockquote>
+<ol><li>先按单元 2 的三要件判断善意取得是否成立。</li><li>成立的，受让人取得所有权，原所有权人向无处分权人请求损害赔偿。</li><li>不成立的，原所有权人有权追回原物；其对无处分权人的请求权基础另行判断。</li></ol>
+<h2 class="unit" id="sec-16">单元 4 特殊情形对照：遗失物、动产上的原有权利、其他物权</h2>
+<p class="src">来源：示例课件_善意取得.pptx 第 8–11 页（课件章节编号：四、特殊情形）｜对应条文：《中华人民共和国民法典》第三百一十二条、第三百一十三条、第三百一十一条第三款｜模式：核心讲义</p>
+<h3 id="sec-17">课件原句</h3>
+<blockquote class="quote"><p>情形：遗失物通过转让被他人占有</p><p>规则：权利人有权追回；可以向无处分权人请求损害赔偿，或者自知道或者应当知道受让人之日起二年内向受让人请求返还原物</p><p>例外：受让人通过拍卖或者向具有经营资格的经营者购得的，请求返还时应当支付所付费用，支付后有权向无处分权人追偿</p></blockquote>
+<blockquote class="quote"><p>情形：善意受让人取得动产，该动产上存在原有权利</p><p>规则：原有权利消灭</p><p>例外：善意受让人在受让时知道或者应当知道该权利的除外</p></blockquote>
+<blockquote class="quote"><p>情形：当事人善意取得其他物权</p><p>规则：参照适用善意取得的规定</p><p>例外：法律另有规定的从其规定</p></blockquote>
+<h3 id="sec-18">规范依据</h3>
+<blockquote class="law"><p>所有权人或者其他权利人有权追回遗失物。该遗失物通过转让被他人占有的，权利人有权向无处分权人请求损害赔偿，或者自知道或者应当知道受让人之日起二年内向受让人请求返还原物；但是，受让人通过拍卖或者向具有经营资格的经营者购得该遗失物的，权利人请求返还原物时应当支付受让人所付的费用。权利人向受让人支付所付费用后，有权向无处分权人追偿。</p><p class="meta">——《中华人民共和国民法典》第三百一十二条｜版本：2020 年 5 月 28 日通过，现行有效，施行日期 2021-01-01来源：北大法宝条文检索（现行有效）；与最高人民检察院官网、司法部官网所载民法典正文比对一致（官方站点正文摘要级比对），核验于 2026-12-15</p></blockquote>
+<blockquote class="law"><p>善意受让人取得动产后，该动产上的原有权利消灭。但是，善意受让人在受让时知道或者应当知道该权利的除外。</p><p class="meta">——《中华人民共和国民法典》第三百一十三条｜版本：2020 年 5 月 28 日通过，现行有效，施行日期 2021-01-01来源：北大法宝条文检索（现行有效）；与最高人民法院官网所载民法典正文比对一致（官方站点正文摘要级比对），核验于 2026-12-15</p></blockquote>
+<blockquote class="law"><p>当事人善意取得其他物权的，参照适用前两款规定。</p><p class="meta">——《中华人民共和国民法典》第三百一十一条第三款｜版本：2020 年 5 月 28 日通过，现行有效，施行日期 2021-01-01来源：北大法宝条文检索（现行有效）；与最高人民法院官网所载民法典正文比对一致（官方站点正文摘要级比对），核验于 2026-12-15</p></blockquote>
+<h3 id="sec-19">三种情形的后果对照（依原页底色重建）</h3>
+<p>原页第 8 页的表格中，"后果"一列（表格第 2 列第 2–4 行）只有底色、没有文字，底色含义由"依据"列与第 9 页的规则共同确定。依原页底色重建如下：</p>
+<table><thead><tr><th>情形</th><th>后果（原页底色）</th><th>依据</th></tr></thead><tbody><tr><td>善意＋合理价格＋已登记或已交付</td><td>取得所有权（绿底 #E2EFDA）</td><td>第三百一十一条第一款</td></tr><tr><td>受让人恶意</td><td>不取得，所有权人有权追回（红底 #FCE4E4）</td><td>第三百一十一条第一款</td></tr><tr><td>遗失物被转让</td><td>权利人有权追回，二年内可向受让人请求返还（黄底 #FFF2CC）</td><td>第三百一十二条</td></tr></tbody></table>
+<h3 id="sec-20">讲解</h3>
+<p>三页特殊情形在原课件中结构完全相同（情形／规则／例外），此处归并为一组对照：它们都不是对第三百一十一条第一款的否定，而是分别在"物的来源""物上的负担""权利的种类"三个方向上作出的特别安排。</p>
+<p>遗失物被转让的，权利人可以追回，这是一般规则；与善意取得不同之处在于，权利人除了向无处分权人请求损害赔偿，还可以在自知道或者应当知道受让人之日起二年内向受让人请求返还原物。二年期限的起算点是"知道或者应当知道受让人之日"，不是转让之日，也不是权利人知道遗失之日。受让人通过拍卖或者向具有经营资格的经营者购得的，权利人请求返还时应当支付受让人所付的费用，支付后有权向无处分权人追偿——这一安排同样是在保护交易安全，只是把保护的重心放在公开交易渠道上。</p>
+<p>善意受让人取得动产后，该动产上的原有权利消灭，这是第三百一十三条的规则；但善意受让人在受让时知道或者应当知道该权利的除外。这一条处理的是"物上负担"与"善意取得"的关系：受让人取得的是无负担的所有权，条件是他对原有权利确实不知情。</p>
+<p>其他物权（抵押权、质权等）能否善意取得，第三款只写"参照适用前两款规定"，即参照善意取得的要件与效果处理，而不是直接适用第一款。</p>
+<h3 id="sec-21">易错点</h3>
+<ul><li>把遗失物的二年期限起算点误记为转让之日：条文写的是"自知道或者应当知道受让人之日起"。</li><li>认为遗失物一律不能善意取得：第三百一十二条给的是"追回＋二年返还请求权＋公开渠道下的费用补偿"的组合，而不是简单的排除。</li><li>把第三百一十三条理解为"原有权利一律消灭"：但书明确排除了受让人知道或者应当知道的情形。</li></ul>
+<h3 id="sec-22">存疑与待核</h3>
+<ul><li>第 8 页表格："后果"列只有底色、无文字，且页面未给图例。底色含义是结合"依据"列与第 9 页规则判定的，建议课件补出图例或直接写明文字后果（影响：读者脱离讲义无法独立读懂该表）。</li><li>第 11 页："例外：法律另有规定的从其规定"不是第三百一十一条第三款的原文。条文只写"参照适用前两款规定"；"法律另有规定"的表述出现在第一款开头（"除法律另有规定外"），课件把它移到了其他物权的例外位置，属概括性表述，建议改为"法律对其他物权另有规定的，从其规定"以免读者误以为这是第三款的明文（影响：对条文原文的理解）。</li></ul>
+<h2 class="unit" id="sec-23">单元 5 讲解师补充与思考题作答</h2>
+<p class="src">来源：示例课件_善意取得.pptx 第 12 页（隐藏页）、第 14 页（课件章节编号：五、思考题）｜模式：核心讲义</p>
+<h3 id="sec-24">讲解师补充</h3>
+<ul><li>本讲未覆盖的两个问题：拾得遗失物的费用负担本讲不讲，另行专题；盗赃物能否适用善意取得，现行法无一般规定，学理与实务存在争议。（讲解师补充，仅供参考，非课件来源）</li></ul>
+<h3 id="sec-25">思考题作答</h3>
+<ol><li>甲将借来的相机以明显低于市场的价格卖给不知情的乙，乙能否取得所有权？为什么？</li></ol>
+<p><strong>答案：</strong> 不能。价格明显低于市场行情，不满足第三百一十一条第一款第（二）项"以合理的价格转让"；同时，明显不合理的低价也常被用作受让人"应当知道"的线索，但即使乙被认定为善意，第二项要件不备即不能取得所有权，甲的朋友有权追回。（仅供参考、非课件来源）</p>
+<ol><li>丙的电脑被偷走后卖给不知情的丁，丙能否请求丁返还？期限如何计算？</li></ol>
+<p><strong>答案：</strong> 电脑属于盗赃物而非遗失物，第三百一十二条不能直接适用；现行法对盗赃物能否善意取得没有一般规定，学理与实务存在争议，本讲按存疑处理，不作确定结论。若按遗失物规则类推，则权利人可自知道或者应当知道受让人之日起二年内请求返还。（仅供参考、非课件来源）</p>
+<ol><li>善意取得成立后，原所有权人如何获得救济？</li></ol>
+<p><strong>答案：</strong> 依第三百一十一条第二款，原所有权人有权向无处分权人请求损害赔偿；受让人取得所有权，原所有权人不能再要求受让人返还原物。（仅供参考、非课件来源）</p>
+<h3 id="sec-26">存疑与待核</h3>
+<ul><li>第 12 页：盗赃物能否适用善意取得，现行法无一般规定，本讲不给确定结论（影响：思考题第 2 题只能按存疑作答）。</li></ul>
+<h3 id="sec-27">自检</h3>
+<p>Q1 受让人在受让完成后才得知出让人没有处分权，是否影响善意取得的成立？</p>
+<p><strong>答案：</strong> 不影响。第一款把善意的判断时点限定在"受让该不动产或者动产时"，受让之后才知悉的，不否定已经成立的善意。</p>
+<p>Q2 不动产已经办理转移登记，但受让人明知出让人无处分权，是否取得所有权？</p>
+<p><strong>答案：</strong> 不取得。登记只是第三项要件，恶意受让人不满足第一项要件，原所有权人有权追回。</p>
+</main>
+<a class="back-top" href="#top" title="回到正文顶部">↑ 回到顶部</a>
+</body>
+</html>
