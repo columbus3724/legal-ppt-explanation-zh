@@ -1,0 +1,80 @@
+% 法学课件讲解讲义 —— XeLaTeX 模板（PDF 按需后端；模板只规定视觉层级，不绑定内容）
+% 由 scripts/convert_md.py --format tex 载入；标题占位符可出现多次（\title 与 \hypersetup），勿在本注释中重复其记号
+% 编译：xelatex -interaction=nonstopmode 文件名.tex（需 ctex、tcolorbox、longtable、enumitem、hyperref）
+% 目录与书签由脚本生成：\hypertarget + \pdfbookmark（h2 为一级书签，h3 为二级），目录页用 \hyperlink 跳转；
+% 裸 URL 与 Markdown 链接由脚本转为 \url{}，在 PDF 中可点击。
+\documentclass[UTF8,11pt]{ctexart}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[bookmarksnumbered=false,bookmarksopen=true,bookmarksdepth=2,unicode=true]{hyperref}
+
+\definecolor{titlefg}{HTML}{1F3864}
+\definecolor{titlebg}{HTML}{E4EDF7}
+\definecolor{subfg}{HTML}{2E5C8A}
+\definecolor{subbg}{HTML}{F0F5FA}
+\definecolor{keybg}{HTML}{FFF3DD}
+\definecolor{keybar}{HTML}{C99A2E}
+\definecolor{quotebg}{HTML}{F3F4F6}
+\definecolor{lawbar}{HTML}{2E5C8A}
+\definecolor{notefg}{HTML}{5A6472}
+
+% 超链接与 PDF 书签（须在颜色定义之后）
+\hypersetup{
+  colorlinks=true, linkcolor=subfg, urlcolor=subfg, citecolor=subfg,
+  pdftitle={{TITLE}}, pdfsubject={}, pdfauthor={},
+  bookmarks=true, bookmarksopen=true
+}
+\urlstyle{same}
+
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{notefg}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% 单元标题：深蓝字 + 浅蓝底 + 左侧色条
+\newcommand{\unit}[1]{%
+  \par\Needspace*{6\baselineskip}\vspace{1.2em}%
+  \begin{tcolorbox}[colback=titlebg,colframe=titlebg,boxrule=0pt,sharp corners,
+    left=8pt,right=8pt,top=5pt,bottom=5pt,borderline west={5pt}{0pt}{titlefg},breakable=false]
+  {\large\bfseries\color{titlefg}#1}
+  \end{tcolorbox}\vspace{-0.2em}}
+% 小标题：蓝字 + 更浅蓝底
+\newcommand{\subhead}[1]{%
+  \par\Needspace*{4\baselineskip}\vspace{0.6em}%
+  \begin{tcolorbox}[colback=subbg,colframe=subbg,boxrule=0pt,sharp corners,
+    left=6pt,right=6pt,top=3pt,bottom=3pt,breakable=false]
+  {\normalsize\bfseries\color{subfg}#1}
+  \end{tcolorbox}\vspace{-0.3em}}
+% 来源行
+\newcommand{\srcnote}[1]{{\footnotesize\color{notefg}#1\par}\vspace{0.2em}}
+
+\newtcolorbox{yuanyu}{colback=quotebg,colframe=quotebg,boxrule=0pt,sharp corners,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,breakable=true}
+\newtcolorbox{fatiao}{colback=quotebg,colframe=lawbar,boxrule=0pt,
+  leftrule=4pt,sharp corners,left=8pt,right=8pt,top=5pt,bottom=5pt,breakable=true}
+\newtcolorbox{keynote}{colback=keybg,colframe=keybar,boxrule=0pt,
+  leftrule=4pt,sharp corners,left=8pt,right=8pt,top=4pt,bottom=4pt,breakable=true}
+\newtcolorbox{anli}{colback=white,colframe=lawbar,boxrule=0.5pt,sharp corners,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,breakable=true}
+\newcommand{\lawmeta}[1]{{\footnotesize\color{notefg}#1\par}}
+
+\title{{{TITLE}}}
+\date{}
+
+\begin{document}
+
+{{BODY}}
+
+\end{document}

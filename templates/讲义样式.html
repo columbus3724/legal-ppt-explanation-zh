@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{
+  --title-fg:#1F3864; --title-bg:#E4EDF7;
+  --sub-fg:#2E5C8A;   --sub-bg:#F0F5FA;
+  --key-bg:#FFF3DD;   --key-bar:#C99A2E;
+  --quote-bg:#F3F4F6; --law-bg:#F3F4F6; --law-bar:#2E5C8A;
+  --case-border:#2E5C8A; --text:#1F2328; --muted:#5a6472;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  font-size:16px; line-height:1.85; color:var(--text); background:#fff;
+}
+main.doc{
+  max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem 1.5rem;
+  text-align:justify; text-justify:inter-ideograph;
+}
+h2{font-size:1.35rem;font-weight:700;color:var(--title-fg);line-height:1.5;
+  margin:2.6rem 0 .8rem;padding:.55rem .9rem;border-left:6px solid var(--title-fg);
+  background:#F7FAFD;}
+h2.unit{font-size:1.5rem;background:var(--title-bg);break-after:avoid;}
+h2.aux{font-size:1.2rem;background:var(--sub-bg);border-left-width:4px;}
+h3{font-size:1.12rem;font-weight:700;color:var(--sub-fg);background:var(--sub-bg);
+  padding:.3rem .7rem;margin:1.7rem 0 .7rem;break-after:avoid;}
+p{margin:.75rem 0;}
+p.src{font-size:.86rem;color:var(--muted);margin:.35rem 0 1.1rem;text-align:left;}
+blockquote{margin:1rem 0;padding:.85rem 1rem;border:0;}
+blockquote.quote{background:var(--quote-bg);}
+blockquote.law{background:var(--law-bg);border-left:5px solid var(--law-bar);}
+blockquote.law p.meta{font-size:.84rem;color:var(--muted);margin:.5rem 0 0;line-height:1.7;}
+blockquote.key{background:var(--key-bg);border-left:5px solid var(--key-bar);font-weight:600;}
+blockquote p{margin:.35rem 0;}
+div.case{border:1px solid var(--case-border);background:#fff;padding:.85rem 1rem;margin:1rem 0;}
+div.case p{margin:.4rem 0;}
+div.key{background:var(--key-bg);border-left:5px solid var(--key-bar);padding:.6rem .9rem;margin:1rem 0;font-weight:600;}
+strong{font-weight:700;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.94em;background:#F1F3F5;padding:.05rem .3rem;}
+ul,ol{margin:.6rem 0 .9rem;padding-left:1.6rem;}
+li{margin:.3rem 0;}
+li>p{margin:.2rem 0;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;}
+th,td{border:1px solid #D5DBE3;padding:.45rem .6rem;vertical-align:top;text-align:left;}
+th{background:var(--sub-bg);color:var(--title-fg);font-weight:700;}
+tbody tr:nth-child(even){background:#FAFBFC;}
+hr{border:0;border-top:1px solid #E3E7EC;margin:2.2rem 0;}
+pre{background:#F6F8FA;padding:.8rem 1rem;overflow-x:auto;}
+a{color:var(--sub-fg);text-underline-offset:2px;}
+a:hover{color:var(--title-fg);}
+mark.term{background:none;color:inherit;font-weight:600;
+  border-bottom:2px dotted var(--key-bar);padding-bottom:1px;}
+aside.toc{
+  position:fixed;left:0;top:0;bottom:0;width:272px;z-index:50;
+  border-right:1px solid #D5DBE3;background:#FAFBFC;
+  padding:1.2rem 1rem 2rem;overflow-y:auto;font-size:.92rem;line-height:1.6;
+}
+aside.toc .toc-title{font-weight:700;font-size:1.05rem;color:var(--title-fg);margin-bottom:.6rem;}
+aside.toc ol.toc-list{margin:0;padding-left:1.2rem;}
+aside.toc li.toc-l2{font-weight:600;margin:.35rem 0;}
+aside.toc li.toc-l3{margin:.1rem 0;color:var(--muted);font-size:.88rem;}
+aside.toc a{text-decoration:none;}
+aside.toc a:hover{text-decoration:underline;}
+aside.toc a.toc-top{display:block;margin-top:1rem;font-size:.86rem;color:var(--muted);cursor:pointer;}
+a.back-top{position:fixed;right:1rem;bottom:1rem;z-index:99;background:#fff;
+  border:1px solid #D5DBE3;border-radius:4px;padding:.35rem .75rem;font-size:.9rem;
+  text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+a.back-top:hover{background:var(--sub-bg);}
+body{padding-left:272px;}
+h2[id],h3[id]{scroll-margin-top:1rem;}
+@media (max-width:900px){
+  body{padding-left:0;}
+  aside.toc{position:static;width:auto;border-right:0;border-bottom:1px solid #D5DBE3;
+    max-height:40vh;}
+}
+@media print{
+  body{padding-left:0;font-size:11.5pt;}
+  main.doc{max-width:none;padding:0;}
+  h2.unit,h3{break-after:avoid;}
+  blockquote,div.case,div.key,tr{break-inside:avoid;}
+  table{break-inside:auto;}
+  aside.toc{display:none;}
+  a.back-top{display:none;}
+}
+</style>
+</head>
+<body>
+{{BODY}}
+</body>
+</html>

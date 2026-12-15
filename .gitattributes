@@ -1,0 +1,9 @@
+# 统一换行符：文本文件在仓库与工作区均为 LF（skill 与文档按 LF 维护）
+* text=auto eol=lf
+
+# 二进制文件不做换行符转换
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary

@@ -1,0 +1,26 @@
+# 原始课件：第三方教学材料，只在本地存放，不入库
+assets/
+
+# 运行产物：页图、OCR、导出 PDF、编译中间产物一律留在 run 内，不提交
+runs/
+.screenshots/
+
+# 编译中间产物
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+.vscode/
